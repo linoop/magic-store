@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Magic Store - Simple Download Test</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .download-btn { 
+            background: #4CAF50; 
+            color: white; 
+            padding: 20px 40px; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 18px; 
+            cursor: pointer;
+            margin: 10px;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .download-btn:hover { 
+            background: #45a049; 
+        }
+        .test-info {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Magic Home APK Download Test</h1>
+    
+    <div class="test-info">
+        <h3>File Info:</h3>
+        <p><strong>File:</strong> Magic-HomeV4.apk</p>
+        <p><strong>Size:</strong> ~53MB</p>
+        <p><strong>Location:</strong> assets/Magic-HomeV4.apk</p>
+    </div>
+    
+    <h3>Try these download methods:</h3>
+    
+    <!-- Method 1: Direct HTML link -->
+    <a href="assets/Magic-HomeV4.apk" download="Magic-HomeV4.apk" class="download-btn">
+        📱 Method 1: Direct HTML Download
+    </a>
+    <br>
+    
+    <!-- Method 2: JavaScript with user interaction -->
+    <button class="download-btn" onclick="downloadJS()">
+        📱 Method 2: JavaScript Download
+    </button>
+    <br>
+    
+    <!-- Method 3: Force download with blob -->
+    <button class="download-btn" onclick="downloadBlob()">
+        📱 Method 3: Blob Download
+    </button>
+    <br>
+    
+    <!-- Method 4: Open in new tab -->
+    <button class="download-btn" onclick="openInNewTab()">
+        📱 Method 4: Open APK in New Tab
+    </button>
+    
+    <div id="status" style="margin-top: 20px; padding: 10px; background: #e8f5e8; border-radius: 4px; display: none;"></div>
+    
+    <script>
+        function showStatus(message, isError = false) {
+            const status = document.getElementById('status');
+            status.style.display = 'block';
+            status.style.background = isError ? '#ffe8e8' : '#e8f5e8';
+            status.textContent = message;
+            console.log(message);
+        }
+        
+        function downloadJS() {
+            showStatus('Attempting JavaScript download...');
+            try {
+                const link = document.createElement('a');
+                link.href = 'assets/Magic-HomeV4.apk';
+                link.download = 'Magic-HomeV4.apk';
+                link.style.display = 'none';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showStatus('JavaScript download triggered successfully!');
+            } catch (error) {
+                showStatus('JavaScript download failed: ' + error.message, true);
+            }
+        }
+        
+        function downloadBlob() {
+            showStatus('Fetching APK file...');
+            fetch('assets/Magic-HomeV4.apk')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('File not found or not accessible');
+                    }
+                    return response.blob();
+                })
+                .then(blob => {
+                    showStatus('Creating download from blob...');
+                    const url = window.URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = 'Magic-HomeV4.apk';
+                    link.style.display = 'none';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    window.URL.revokeObjectURL(url);
+                    showStatus('Blob download completed successfully!');
+                })
+                .catch(error => {
+                    showStatus('Blob download failed: ' + error.message, true);
+                });
+        }
+        
+        function openInNewTab() {
+            showStatus('Opening APK in new tab...');
+            window.open('assets/Magic-HomeV4.apk', '_blank');
+            showStatus('APK opened in new tab - browser will prompt for download');
+        }
+        
+        // Test file accessibility on page load
+        window.onload = function() {
+            fetch('assets/Magic-HomeV4.apk', { method: 'HEAD' })
+                .then(response => {
+                    if (response.ok) {
+                        showStatus('✅ APK file is accessible and ready for download');
+                    } else {
+                        showStatus('❌ APK file not accessible (Status: ' + response.status + ')', true);
+                    }
+                })
+                .catch(error => {
+                    showStatus('❌ Error checking APK file: ' + error.message, true);
+                });
+        };
+    </script>
+</body>
+</html>

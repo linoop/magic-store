@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Store - Download Android Apps</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fab fa-google-play"></i>
+                    <span>Magic Store</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Magic Home - Smart Home Control</h1>
+            <p>Transform your home into an intelligent living space with our revolutionary app</p>
+        </div>
+    </section>
+    <!-- App Detail Modal -->
+    <div id="appModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="app-detail">
+                <div class="app-header">
+                    <img src="assets/magic_home_icon.png" alt="Magic Home Icon" class="app-detail-icon">
+                    <div class="app-detail-info">
+                        <h2>Magic Home</h2>
+                        <p class="developer">Magic Home Technologies</p>
+                        <div class="rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-text">4.8 (12.5K reviews)</span>
+                        </div>
+                        <div class="app-stats">
+                            <span><i class="fas fa-download"></i> 1M+ downloads</span>
+                            <span><i class="fas fa-shield-alt"></i> Everyone</span>
+                        </div>
+                        <button class="download-btn large" onclick="downloadApp('Magic-HomeV4.apk')">
+                            <i class="fas fa-download"></i> Download Magic Home APK
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Screenshots -->
+                <div class="screenshots">
+                    <h3>App Screenshots</h3>
+                    <div class="screenshot-gallery">
+                        <img src="assets/screenshots/screenshot1.png" alt="Magic Home Dashboard" loading="lazy">
+                        <img src="assets/screenshots/screenshot2.png" alt="Device Control Panel" loading="lazy">
+                        <img src="assets/screenshots/screenshot3.png" alt="Smart Scene Settings" loading="lazy">
+                        <img src="assets/screenshots/screenshot4.png" alt="Home Automation" loading="lazy">
+                        <img src="assets/screenshots/screenshot5.png" alt="App Settings" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="app-description-detail">
+                    <h3>About Magic Home</h3>
+                    <p>Magic Home is the ultimate smart home control application that puts the power of home automation at your fingertips. With Magic Home, you can control all your smart devices, create custom scenes, and automate your home to match your lifestyle perfectly.</p>
+                    
+                    <h4>Key Features</h4>
+                    <ul>
+                        <li><strong>Smart Lighting Control:</strong> Control brightness, color, and scheduling of all your smart lights from anywhere.</li>
+                        <li><strong>Device Management:</strong> Manage all your smart home devices from a single, intuitive interface.</li>
+                        <li><strong>Scene Creation:</strong> Create custom scenes for different moods and activities.</li>
+                        <li><strong>Voice Control:</strong> Compatible with Alexa, Google Assistant, and Siri for hands-free control.</li>
+                        <li><strong>Energy Monitoring:</strong> Track energy usage and optimize your home's efficiency.</li>
+                        <li><strong>Security Integration:</strong> Connect with smart locks, cameras, and security systems.</li>
+                    </ul>
+                    
+                    <h4>Why Choose Magic Home?</h4>
+                    <p>Magic Home stands out with its user-friendly interface, robust security features, and compatibility with over 1000+ smart home devices. Whether you're just starting your smart home journey or you're a seasoned automation enthusiast, Magic Home provides the tools you need to create the perfect connected home experience.</p>
+                </div>
+
+                <!-- App Info -->
+                <div class="app-info-detail">
+                    <h3>App info</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">Version</span>
+                            <span class="value">3.2.1</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Size</span>
+                            <span class="value">55.7 MB</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Installs</span>
+                            <span class="value">1,000,000+</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Updated</span>
+                            <span class="value">Sep 28, 2025</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Requires Android</span>
+                            <span class="value">6.0 and up</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Content rating</span>
+                            <span class="value">Everyone</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
